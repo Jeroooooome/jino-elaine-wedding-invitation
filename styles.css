@@ -371,8 +371,48 @@ a { color: inherit; }
 .detail-card p:not(.eyebrow) { margin: 8px 0; color: #64645b; font-family: "Cormorant Garamond", serif; font-size: 18px; }
 .detail-card a { display: inline-block; margin-top: 24px; color: var(--sage-dark); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; text-underline-offset: 6px; }
 
-.entourage { background: #f2f0e8; }
-.entourage__content { max-width: 1000px; margin: auto; }
+.entourage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(221,226,210,.78), transparent 28%),
+    radial-gradient(ellipse at 93% 78%, rgba(229,219,195,.72), transparent 30%),
+    linear-gradient(135deg, #f3f1e9, #f9f6ef 52%, #eeede4);
+}
+.entourage::before,
+.entourage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(190px, 28vw, 390px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(189,155,91,.38);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.entourage::before {
+  top: 4%;
+  left: -16%;
+  box-shadow: 18px 18px 0 -17px var(--sage), 38px 38px 0 -37px var(--gold), 58px 58px 0 -57px var(--sage);
+}
+.entourage::after {
+  right: -17%;
+  bottom: 3%;
+  box-shadow: -18px -18px 0 -17px var(--sage), -38px -38px 0 -37px var(--gold), -58px -58px 0 -57px var(--sage);
+}
+.entourage .section__heading { position: relative; }
+.entourage .section__heading::after {
+  content: "";
+  display: block;
+  width: 138px;
+  height: 11px;
+  margin: 24px auto 0;
+  background:
+    radial-gradient(circle at center, var(--gold) 0 2px, transparent 2.5px),
+    linear-gradient(90deg, transparent, rgba(189,155,91,.7) 18% 44%, transparent 44% 56%, rgba(189,155,91,.7) 56% 82%, transparent);
+}
+.entourage__content { position: relative; max-width: 1000px; margin: auto; }
 .entourage__opening, .entourage__parents, .entourage__honors, .entourage__special {
   display: grid;
   gap: 18px;
@@ -381,25 +421,56 @@ a { color: inherit; }
 .entourage__opening, .entourage__special { grid-template-columns: repeat(3, 1fr); }
 .entourage__parents, .entourage__honors { grid-template-columns: repeat(2, 1fr); }
 .entourage-card {
-  padding: 26px 22px;
-  border: 1px solid var(--line);
-  background: rgba(255,253,249,.56);
+  position: relative;
+  padding: 34px 24px 28px;
+  border: 1px solid rgba(101,115,95,.24);
+  background: linear-gradient(145deg, rgba(255,253,249,.94), rgba(247,245,237,.82));
+  box-shadow: 0 12px 28px rgba(67,75,61,.055);
   text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
-.entourage-card .eyebrow { margin-bottom: 10px; font-size: 8px; letter-spacing: 3px; }
+.entourage-card:not(.entourage-card--featured)::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: calc(50% - 17px);
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.entourage-card .eyebrow { margin-bottom: 12px; color: #927b4d; font-size: 8px; letter-spacing: 3px; }
 .entourage-card > p:not(.eyebrow) {
   margin: 0;
   font-family: "Cormorant Garamond", serif;
   font-size: 20px;
   line-height: 1.55;
 }
-.entourage-card--featured { margin: 0 0 18px; padding: clamp(30px, 5vw, 52px); }
-.entourage-card--featured h3 { margin: 0; font-size: clamp(34px, 4vw, 48px); font-weight: 400; }
-.entourage__caption { margin: 10px 0 28px; font-family: "Cormorant Garamond", serif; font-size: 18px; font-style: italic; }
+.entourage-card--featured {
+  margin: 0 0 22px;
+  padding: clamp(38px, 5.5vw, 60px);
+  overflow: hidden;
+  border: 1px solid rgba(189,155,91,.82);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(219,205,163,.22), transparent 37%),
+    linear-gradient(125deg, #5f705d, #7d8b73 58%, #63735f);
+  box-shadow: 0 18px 42px rgba(64,78,62,.18), inset 0 0 0 8px rgba(255,253,249,.075);
+  color: #fffdf8;
+}
+.entourage-card--featured h3 { margin: 0; color: #f4e8c9; font-size: clamp(38px, 4.5vw, 54px); font-weight: 400; }
+.entourage__caption { margin: 10px 0 30px; color: rgba(255,253,248,.88); font-family: "Cormorant Garamond", serif; font-size: 19px; font-style: italic; }
 .entourage__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.entourage__role { margin: 0 0 10px; color: var(--sage-dark); font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+.entourage__columns > div:first-child { padding-right: 22px; border-right: 1px solid rgba(255,253,248,.25); }
+.entourage__role { margin: 0 0 12px; color: #ead9ac; font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
 .entourage__columns ul { margin: 0; padding: 0; list-style: none; }
-.entourage__columns li { padding: 5px 0; font-family: "Cormorant Garamond", serif; font-size: 18px; }
+.entourage__columns li { position: relative; padding: 6px 0; color: #fffdf8; font-family: "Cormorant Garamond", serif; font-size: 18px; }
+.entourage__columns li::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 10px 2px 0; transform: rotate(45deg); background: #d6bd82; }
+@media (hover: hover) {
+  .entourage-card:not(.entourage-card--featured):hover {
+    transform: translateY(-4px);
+    border-color: rgba(189,155,91,.55);
+    box-shadow: 0 18px 34px rgba(67,75,61,.11);
+  }
+}
 
 .gallery { background: var(--paper); }
 .gallery__grid {
@@ -589,6 +660,7 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .entourage__opening, .entourage__special { grid-template-columns: 1fr; }
   .entourage__parents, .entourage__honors { grid-template-columns: 1fr; }
   .entourage__columns { gap: 12px; }
+  .entourage__columns > div:first-child { padding-right: 12px; }
   .entourage__columns li { font-size: 16px; }
   .invitation__grid { grid-template-columns: 1fr; }
   .invitation__copy { max-width: 520px; }
