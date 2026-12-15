@@ -477,7 +477,44 @@ a { color: inherit; }
 .rsvp__card .rsvp__seats { margin: 32px 0 20px; color: var(--ink); font-family: "Cormorant Garamond", serif; font-size: 26px; }
 .rsvp__seats span { display: inline-block; min-width: 58px; border-bottom: 1px solid var(--gold); }
 .rsvp__card strong { color: var(--sage-dark); }
-.rsvp__card .button { margin-top: 14px; }
+.rsvp__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 650px;
+  margin: 34px auto 0;
+  text-align: left;
+}
+.rsvp__form label { display: block; }
+.rsvp__form label:nth-of-type(3),
+.rsvp__form label:nth-of-type(4) { grid-column: 1 / -1; }
+.rsvp__form label span {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--sage-dark);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.rsvp__form input,
+.rsvp__form select,
+.rsvp__form textarea {
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 14px "Montserrat", sans-serif;
+}
+.rsvp__form textarea { resize: vertical; }
+.rsvp__form input:focus,
+.rsvp__form select:focus,
+.rsvp__form textarea:focus { outline: none; border-color: var(--sage-dark); }
+.rsvp__form .button { grid-column: 1 / -1; justify-self: center; margin-top: 8px; }
+.rsvp__privacy { margin-top: 20px; color: #70766f; font-size: 10px; }
 
 footer {
   position: relative;
@@ -558,6 +595,10 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .notes__grid article { border-right: 0; border-bottom: 1px solid var(--line); }
   .notes__grid article:last-child { border-bottom: 0; }
   .reminders__list { grid-template-columns: 1fr; gap: 18px; }
+  .rsvp__form { grid-template-columns: 1fr; }
+  .rsvp__form label:nth-of-type(3),
+  .rsvp__form label:nth-of-type(4),
+  .rsvp__form .button { grid-column: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

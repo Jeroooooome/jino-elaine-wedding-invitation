@@ -343,8 +343,41 @@
           <h2><span class="script-title">Kindly respond</span></h2>
           <p class="rsvp__seats">We have reserved <span>____</span> seat(s) for you.</p>
           <p>The favor of your reply is requested on or before<br /><strong>January 19, 2027</strong>.</p>
-          <p>Kindly message us through Facebook Messenger.</p>
-          <a class="button" href="https://www.facebook.com/messages/" target="_blank" rel="noreferrer">Open Messenger</a>
+          <form
+            class="rsvp__form"
+            name="wedding-rsvp"
+            method="POST"
+            action="/thank-you.html"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="wedding-rsvp" />
+            <p class="rsvp__honeypot" hidden>
+              <label>Leave this field empty <input name="bot-field" /></label>
+            </p>
+            <label>
+              <span>Your name</span>
+              <input name="name" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              <span>Will you attend?</span>
+              <select name="attendance" required>
+                <option value="">Please select</option>
+                <option value="Joyfully accepts">Joyfully accepts</option>
+                <option value="Regretfully declines">Regretfully declines</option>
+              </select>
+            </label>
+            <label>
+              <span>Names of guests attending with you (optional)</span>
+              <textarea name="guest-names" rows="3"></textarea>
+            </label>
+            <label>
+              <span>Message for the couple (optional)</span>
+              <textarea name="message" rows="3"></textarea>
+            </label>
+            <button class="button" type="submit">Send RSVP</button>
+          </form>
+          <p class="rsvp__privacy">Your response will be shared with Jino &amp; Elaine.</p>
         </div>
       </section>
     </main>
