@@ -9,9 +9,10 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
+  overflow-x: clip;
   color: var(--ink);
   background: var(--ivory);
   font-family: "Montserrat", sans-serif;
@@ -625,7 +626,7 @@ a { color: inherit; }
     radial-gradient(circle at center, var(--gold) 0 2px, transparent 2.5px),
     linear-gradient(90deg, transparent, rgba(189,155,91,.7) 18% 44%, transparent 44% 56%, rgba(189,155,91,.7) 56% 82%, transparent);
 }
-.entourage__content { position: relative; max-width: 1000px; margin: auto; }
+.entourage__content { position: relative; width: 100%; max-width: 1000px; min-width: 0; margin: auto; }
 .entourage__opening, .entourage__parents, .entourage__honors, .entourage__special {
   display: grid;
   gap: 18px;
@@ -635,6 +636,7 @@ a { color: inherit; }
 .entourage__parents, .entourage__honors { grid-template-columns: repeat(2, 1fr); }
 .entourage-card {
   position: relative;
+  min-width: 0;
   padding: 34px 24px 28px;
   border: 1px solid rgba(101,115,95,.24);
   background: linear-gradient(145deg, rgba(255,253,249,.94), rgba(247,245,237,.82));
@@ -973,11 +975,12 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .footer-botanical { width: 112px; opacity: .2; }
   .footer-botanical--left { left: -30px; top: -45px; }
   .footer-botanical--right { right: -30px; bottom: -45px; }
-  .entourage__opening, .entourage__special { grid-template-columns: 1fr; }
-  .entourage__parents, .entourage__honors { grid-template-columns: 1fr; }
-  .entourage__columns { gap: 12px; }
-  .entourage__columns > div:first-child { padding-right: 12px; }
-  .entourage__columns li { font-size: 16px; }
+  .entourage__opening, .entourage__special,
+  .entourage__parents, .entourage__honors { grid-template-columns: minmax(0, 1fr); }
+  .entourage-card { padding: 28px 18px 24px; }
+  .entourage__columns { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .entourage__columns > div:first-child { padding: 0 0 12px; border-right: 0; border-bottom: 1px solid rgba(255,253,248,.25); }
+  .entourage__columns li { font-size: 16px; overflow-wrap: anywhere; }
   .invitation__grid { grid-template-columns: 1fr; }
   .invitation__copy { max-width: 520px; }
   .countdown-card { min-height: 220px; padding: 38px 16px; }
