@@ -78,6 +78,12 @@ a { color: inherit; }
   font-family: "Cormorant Garamond", serif;
   font-size: 17px;
   letter-spacing: 1px;
+  white-space: nowrap;
+}
+.nav__monogram span {
+  margin: 0 2px;
+  color: var(--gold);
+  font-size: .85em;
 }
 .nav__links { display: flex; gap: clamp(20px, 3vw, 44px); }
 .nav__links a {
@@ -117,7 +123,7 @@ a { color: inherit; }
   position: relative;
   color: var(--gold);
   font-family: "Cormorant Garamond", serif;
-  font-size: 38px;
+  font-size: 31px;
   line-height: 1;
   border: 1px solid rgba(189,155,91,.64);
   border-radius: 50%;
@@ -134,11 +140,15 @@ a { color: inherit; }
 .hero__monogram::before { left: -30px; }
 .hero__monogram::after { right: -30px; }
 .hero__monogram span {
-  position: absolute;
-  right: 14px;
-  bottom: 12px;
-  font-size: 26px;
-  font-style: italic;
+  display: block;
+  font-size: 1em;
+  font-style: normal;
+}
+.hero__monogram i {
+  width: 1px;
+  height: 34px;
+  margin: 0 7px;
+  background: var(--gold);
 }
 .hero__blessing {
   margin: 0 0 28px;
@@ -451,7 +461,8 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .floral-corner--top { left: -52px; top: -25px; }
   .floral-corner--bottom { right: -70px; bottom: -42px; }
   .hero__monogram { width: 62px; height: 62px; font-size: 30px; }
-  .hero__monogram span { right: 10px; bottom: 8px; font-size: 22px; }
+  .hero__monogram { font-size: 25px; }
+  .hero__monogram i { height: 28px; margin: 0 5px; }
   .hero__blessing { margin-bottom: 20px; }
   .nav { height: 74px; padding: 0 24px; }
   .nav__toggle {
