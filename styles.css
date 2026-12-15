@@ -20,6 +20,13 @@ body {
 body.menu-open { overflow: hidden; }
 body.invitation-locked { overflow: hidden; }
 a { color: inherit; }
+.botanical-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sprig-stem { fill: none; stroke: #84917a; stroke-width: 2; stroke-linecap: round; }
+.sprig-leaf { fill: #b2bea4; stroke: #7d8a71; stroke-width: 1.2; stroke-linejoin: round; }
+.sprig-vein { fill: none; stroke: #b89a5c; stroke-width: .8; stroke-linecap: round; opacity: .8; }
+.sprig-flower ellipse { fill: #fffdf8; stroke: #c3a366; stroke-width: 1; }
+.sprig-center { fill: #d3b36c; stroke: #b89758; stroke-width: .8; }
+.sprig-bud { fill: #c9a85d; }
 
 .invitation-gate {
   position: fixed;
@@ -62,6 +69,10 @@ a { color: inherit; }
   text-align: center;
   animation: gate-arrive .9s both;
 }
+.invitation-gate__frame > :not(.gate-botanical) { position: relative; z-index: 1; }
+.gate-botanical { position: absolute; z-index: 0; width: clamp(110px, 18vw, 190px); opacity: .34; pointer-events: none; }
+.gate-botanical--left { top: 24%; left: -88px; transform: rotate(-35deg); }
+.gate-botanical--right { right: -88px; bottom: 8%; transform: rotate(150deg) scaleX(-1); }
 .invitation-gate__frame::before,
 .invitation-gate__frame::after {
   content: "";
@@ -419,7 +430,19 @@ a { color: inherit; }
 .floral-center { fill: #d3b36c; stroke: #b89758; stroke-width: 1; }
 .floral-dot { fill: #c9a85d; }
 
-.section { position: relative; padding: clamp(80px, 11vw, 150px) clamp(24px, 8vw, 120px); }
+.section { position: relative; isolation: isolate; padding: clamp(80px, 11vw, 150px) clamp(24px, 8vw, 120px); }
+.section > :not(.section-botanical) { position: relative; z-index: 1; }
+.section-botanical {
+  position: absolute;
+  z-index: 0;
+  width: clamp(130px, 18vw, 230px);
+  height: auto;
+  opacity: .32;
+  filter: drop-shadow(0 8px 8px rgba(89,101,77,.08));
+  pointer-events: none;
+}
+.section-botanical--left { top: 3%; left: -38px; transform: rotate(-24deg); }
+.section-botanical--right { right: -42px; bottom: 1%; transform: rotate(154deg) scaleX(-1); }
 .section__heading { text-align: center; margin-bottom: clamp(48px, 7vw, 84px); }
 .section__heading::after {
   content: "";
@@ -845,6 +868,10 @@ footer::before,
 footer::after { content: ""; position: absolute; width: 220px; height: 220px; border: 1px solid rgba(221,205,158,.34); border-radius: 50%; pointer-events: none; }
 footer::before { top: -150px; left: -85px; box-shadow: 18px 18px 0 -17px rgba(221,205,158,.7), 36px 36px 0 -35px rgba(221,205,158,.42); }
 footer::after { right: -85px; bottom: -150px; box-shadow: -18px -18px 0 -17px rgba(221,205,158,.7), -36px -36px 0 -35px rgba(221,205,158,.42); }
+footer > p { position: relative; z-index: 1; }
+.footer-botanical { position: absolute; z-index: 0; width: clamp(120px, 17vw, 205px); opacity: .25; pointer-events: none; }
+.footer-botanical--left { top: -40px; left: -32px; transform: rotate(-24deg); }
+.footer-botanical--right { right: -32px; bottom: -42px; transform: rotate(154deg) scaleX(-1); }
 footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; }
 .footer__names { font-family: "Cormorant Garamond", serif; font-size: 38px; letter-spacing: 1px; text-transform: none; }
 .footer__names em { color: #c8bd9c; font-size: .65em; }
@@ -857,6 +884,9 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .invitation-gate::before { inset: 8px; }
   .invitation-gate__frame { padding: 24px 12px; }
   .invitation-gate__frame::before, .invitation-gate__frame::after { width: 42px; height: 42px; }
+  .gate-botanical { width: 112px; opacity: .22; }
+  .gate-botanical--left { left: -68px; }
+  .gate-botanical--right { right: -68px; }
   .invitation-gate__welcome { font-size: 16px; }
   .invitation-gate__names { gap: 8px; font-size: clamp(52px, 13vw, 78px); }
   .invitation-gate__date { font-size: 9px; letter-spacing: 2px; }
@@ -907,6 +937,12 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .hero h1 span:first-child, .hero h1 span:last-child { transform: none; }
   .hero__scroll { bottom: 20px; }
   .botanical { width: 260px; }
+  .section-botanical { width: 112px; opacity: .22; }
+  .section-botanical--left { left: -42px; top: 2%; }
+  .section-botanical--right { right: -42px; bottom: 1%; }
+  .footer-botanical { width: 112px; opacity: .2; }
+  .footer-botanical--left { left: -30px; top: -45px; }
+  .footer-botanical--right { right: -30px; bottom: -45px; }
   .entourage__opening, .entourage__special { grid-template-columns: 1fr; }
   .entourage__parents, .entourage__honors { grid-template-columns: 1fr; }
   .entourage__columns { gap: 12px; }

@@ -19,8 +19,36 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="invitation-locked">
+    <svg class="botanical-library" aria-hidden="true" focusable="false">
+      <symbol id="botanical-sprig" viewBox="0 0 220 270">
+        <path class="sprig-stem" d="M28 257C73 219 93 178 101 131C109 87 132 48 190 13M82 197C54 174 36 148 28 116M99 151C135 137 160 113 177 81M112 103C82 82 69 57 70 32M131 65C151 60 167 47 176 29" />
+        <path class="sprig-leaf" d="M47 176C19 171 8 149 14 127C39 130 58 147 47 176ZM72 202C49 204 31 189 27 169C50 165 70 178 72 202ZM98 160C119 135 145 137 159 149C146 171 118 177 98 160ZM115 119C141 94 166 98 179 111C164 133 138 138 115 119ZM82 93C57 82 47 58 54 38C79 46 94 68 82 93ZM112 85C115 58 135 43 155 45C153 70 136 89 112 85ZM148 46C143 26 155 10 172 4C181 23 173 42 148 46Z" />
+        <path class="sprig-vein" d="M47 176L20 137M72 202L40 177M98 160L145 148M115 119L164 109M82 93L61 53M112 85L145 53M148 46L168 17" />
+        <g class="sprig-flower">
+          <ellipse cx="93" cy="128" rx="8" ry="15" />
+          <ellipse cx="93" cy="128" rx="8" ry="15" transform="rotate(72 93 128)" />
+          <ellipse cx="93" cy="128" rx="8" ry="15" transform="rotate(144 93 128)" />
+          <ellipse cx="93" cy="128" rx="8" ry="15" transform="rotate(216 93 128)" />
+          <ellipse cx="93" cy="128" rx="8" ry="15" transform="rotate(288 93 128)" />
+          <circle class="sprig-center" cx="93" cy="128" r="6" />
+        </g>
+        <g class="sprig-flower sprig-flower--small">
+          <ellipse cx="166" cy="79" rx="6" ry="11" />
+          <ellipse cx="166" cy="79" rx="6" ry="11" transform="rotate(72 166 79)" />
+          <ellipse cx="166" cy="79" rx="6" ry="11" transform="rotate(144 166 79)" />
+          <ellipse cx="166" cy="79" rx="6" ry="11" transform="rotate(216 166 79)" />
+          <ellipse cx="166" cy="79" rx="6" ry="11" transform="rotate(288 166 79)" />
+          <circle class="sprig-center" cx="166" cy="79" r="4" />
+        </g>
+        <circle class="sprig-bud" cx="33" cy="94" r="3" />
+        <circle class="sprig-bud" cx="184" cy="105" r="3" />
+        <circle class="sprig-bud" cx="59" cy="25" r="2.5" />
+      </symbol>
+    </svg>
     <div class="invitation-gate" id="invitation-gate" role="dialog" aria-modal="true" aria-labelledby="invitation-gate-names">
       <div class="invitation-gate__frame">
+        <svg class="gate-botanical gate-botanical--left" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
+        <svg class="gate-botanical gate-botanical--right" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
         <p class="eyebrow">Together with their families</p>
         <p class="invitation-gate__welcome">You are warmly invited to celebrate</p>
         <h1 class="invitation-gate__names" id="invitation-gate-names">
@@ -108,6 +136,8 @@
 
     <main>
       <section class="invitation section" id="story">
+        <svg class="section-botanical section-botanical--left" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
+        <svg class="section-botanical section-botanical--right" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
         <div class="section__heading reveal">
           <p class="eyebrow">The wedding celebration</p>
           <h2><span class="script-title">We’re getting married</span></h2>
@@ -132,6 +162,8 @@
       </section>
 
       <section class="details section" id="details">
+        <svg class="section-botanical section-botanical--left" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
+        <svg class="section-botanical section-botanical--right" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
         <div class="details__intro reveal">
           <p class="eyebrow">Save the date</p>
           <h2><span class="script-title" data-content="date.display">Friday, January 29, 2027</span></h2>
@@ -165,6 +197,8 @@
       </section>
 
       <section class="entourage section" id="entourage">
+        <svg class="section-botanical section-botanical--left" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
+        <svg class="section-botanical section-botanical--right" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
         <div class="section__heading reveal">
           <p class="eyebrow">The people we cherish</p>
           <h2><span class="script-title">Our Wedding Entourage</span></h2>
@@ -285,6 +319,8 @@
       </section>
 
       <section class="gallery section" id="gallery">
+        <svg class="section-botanical section-botanical--left" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
+        <svg class="section-botanical section-botanical--right" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
         <div class="section__heading reveal">
           <p class="eyebrow">A glimpse of us</p>
           <h2><span class="script-title">Our favorite moments</span></h2>
@@ -312,6 +348,8 @@
       </section>
 
       <section class="notes section" id="notes">
+        <svg class="section-botanical section-botanical--left" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
+        <svg class="section-botanical section-botanical--right" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
         <div class="notes__frame reveal">
           <p class="eyebrow">Attire, gifts &amp; guest notes</p>
           <h2><span class="script-title">A few thoughtful details</span></h2>
@@ -345,6 +383,8 @@
       </section>
 
       <section class="directions section" id="directions">
+        <svg class="section-botanical section-botanical--left" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
+        <svg class="section-botanical section-botanical--right" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
         <div class="directions__card reveal">
           <p class="eyebrow"><span data-content="ceremony.venue">Casa Amalia</span> · Silang, Cavite</p>
           <h2><span class="script-title">Getting there</span></h2>
@@ -358,6 +398,8 @@
       </section>
 
       <section class="rsvp section" id="rsvp">
+        <svg class="section-botanical section-botanical--left" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
+        <svg class="section-botanical section-botanical--right" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
         <div class="rsvp__card reveal">
           <p class="eyebrow">R.S.V.P.</p>
           <h2><span class="script-title">Kindly respond</span></h2>
@@ -407,6 +449,8 @@
     </main>
 
     <footer>
+      <svg class="footer-botanical footer-botanical--left" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
+      <svg class="footer-botanical footer-botanical--right" viewBox="0 0 220 270" aria-hidden="true"><use href="#botanical-sprig" /></svg>
       <p class="footer__names"><span data-content="couple.groomName">Jino</span> <em>&amp;</em> <span data-content="couple.brideName">Elaine</span></p>
       <p><span data-content="date.display">January 29, 2027</span> · Silang, Cavite</p>
     </footer>
