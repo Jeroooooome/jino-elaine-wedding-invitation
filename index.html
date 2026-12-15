@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <title>Jino & Elaine | Wedding Invitation</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23748272'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia' font-size='22' fill='%23fffdf8'%3EJE%3C/text%3E%3C/svg%3E" />
+    <meta
+      name="description"
+      content="Celebrate the wedding of Jino and Elaine."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="home">
+      <div class="botanical botanical--left" aria-hidden="true"></div>
+      <div class="botanical botanical--right" aria-hidden="true"></div>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__monogram" href="#home" aria-label="Jino and Elaine home">J & E</a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <div class="nav__links">
+          <a href="#story">Our Story</a>
+          <a href="#details">Details</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#rsvp">RSVP</a>
+        </div>
+      </nav>
+
+      <div class="hero__content reveal">
+        <p class="eyebrow">Together with their families</p>
+        <h1><span>Jino</span><em>&amp;</em><span>Elaine</span></h1>
+        <p class="hero__date">January 29, 2027</p>
+        <p class="hero__place">Casa Amalia · Silang, Cavite</p>
+        <a class="button" href="#details">View the Details</a>
+      </div>
+
+      <a class="hero__scroll" href="#story" aria-label="Scroll to our story">
+        <span>Discover</span>
+        <i></i>
+      </a>
+    </header>
+
+    <main>
+      <section class="invitation section" id="story">
+        <div class="section__heading reveal">
+          <p class="eyebrow">The wedding celebration</p>
+          <h2>We’re getting married</h2>
+        </div>
+        <div class="invitation__grid">
+          <article class="invitation__copy reveal">
+            <p class="invitation__initial">J</p>
+            <p>
+              By God’s grace and with joyful hearts, we invite you to share in
+              the beginning of our forever.
+            </p>
+            <p>
+              We cannot imagine celebrating this beautiful day without the
+              family and friends who mean the most to us.
+            </p>
+          </article>
+          <aside class="countdown-card reveal" aria-label="Wedding countdown">
+            <p class="countdown-card__label">Counting down to</p>
+            <div class="countdown">
+              <div><strong id="days">0</strong><span>Days</span></div>
+              <div><strong id="hours">0</strong><span>Hours</span></div>
+              <div><strong id="minutes">0</strong><span>Minutes</span></div>
+              <div><strong id="seconds">0</strong><span>Seconds</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="details section" id="details">
+        <div class="details__intro reveal">
+          <p class="eyebrow">Save the date</p>
+          <h2>Friday, January 29, 2027</h2>
+        </div>
+        <div class="details__grid">
+          <article class="detail-card reveal">
+            <span class="detail-card__number">01</span>
+            <p class="eyebrow">Ceremony</p>
+            <h3>Casa Amalia</h3>
+            <p>3:00 in the afternoon</p>
+            <p>Silang, Cavite</p>
+            <a href="https://maps.google.com/" target="_blank" rel="noreferrer">View venue</a>
+          </article>
+          <article class="detail-card reveal">
+            <span class="detail-card__number">02</span>
+            <p class="eyebrow">Reception</p>
+            <h3>Dinner &amp; Celebration</h3>
+            <p>4:30 in the afternoon</p>
+            <p>Cocktails, dinner &amp; dancing</p>
+            <a href="#rsvp">Send your RSVP</a>
+          </article>
+          <article class="detail-card reveal">
+            <span class="detail-card__number">03</span>
+            <p class="eyebrow">Attire</p>
+            <h3>Semi-formal</h3>
+            <p>Sage, ivory &amp; earth tones</p>
+            <p>We kindly request formal attire</p>
+            <a href="#notes">Dress guide</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="gallery section" id="gallery">
+        <div class="section__heading reveal">
+          <p class="eyebrow">A glimpse of us</p>
+          <h2>Our favorite moments</h2>
+        </div>
+        <div class="gallery__grid">
+          <figure class="gallery__item gallery__item--tall reveal">
+            <div class="photo-placeholder" aria-label="Couple photo placeholder">
+              <span>Jino &amp; Elaine</span>
+            </div>
+          </figure>
+          <figure class="gallery__item reveal">
+            <div class="photo-placeholder photo-placeholder--small"><span>01</span></div>
+          </figure>
+          <figure class="gallery__item reveal">
+            <div class="photo-placeholder photo-placeholder--small"><span>02</span></div>
+          </figure>
+          <figure class="gallery__item gallery__item--wide reveal">
+            <div class="photo-placeholder photo-placeholder--wide"><span>03</span></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="notes section" id="notes">
+        <div class="notes__frame reveal">
+          <p class="eyebrow">A few gentle notes</p>
+          <h2>With love &amp; gratitude</h2>
+          <div class="notes__grid">
+            <article><span>01</span><h3>Attire</h3><p>Semi-formal in soft sage, ivory, beige or earth tones.</p></article>
+            <article><span>02</span><h3>Guests</h3><p>Please reserve the invitation for the names listed.</p></article>
+            <article><span>03</span><h3>Gifts</h3><p>Your presence is the greatest gift. Your prayers mean everything.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="rsvp section" id="rsvp">
+        <div class="rsvp__card reveal">
+          <p class="eyebrow">Kindly respond</p>
+          <h2>Will you join us?</h2>
+          <p>We hope you can celebrate with us.</p>
+          <form id="rsvp-form">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Your full name" required />
+            </label>
+            <label>
+              <span>Will you attend?</span>
+              <select name="attendance" required>
+                <option value="">Please select</option>
+                <option value="yes">Joyfully accepts</option>
+                <option value="no">Regretfully declines</option>
+              </select>
+            </label>
+            <button class="button" type="submit">Send RSVP</button>
+          </form>
+          <p class="rsvp__message" id="rsvp-message" role="status"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="footer__names">Jino <em>&amp;</em> Elaine</p>
+      <p>January 29, 2027 · Silang, Cavite</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
