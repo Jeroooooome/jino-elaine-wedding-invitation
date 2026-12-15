@@ -487,7 +487,9 @@ a { color: inherit; }
 }
 .rsvp__form label { display: block; }
 .rsvp__form label:nth-of-type(3),
-.rsvp__form label:nth-of-type(4) { grid-column: 1 / -1; }
+.rsvp__form label:nth-of-type(4),
+.rsvp__form label:nth-of-type(5),
+.rsvp__form label:nth-of-type(6) { grid-column: 1 / -1; }
 .rsvp__form label span {
   display: block;
   margin-bottom: 9px;
@@ -514,6 +516,12 @@ a { color: inherit; }
 .rsvp__form select:focus,
 .rsvp__form textarea:focus { outline: none; border-color: var(--sage-dark); }
 .rsvp__form .button { grid-column: 1 / -1; justify-self: center; margin-top: 8px; }
+.rsvp__form .rsvp__honeypot { position: absolute; left: -10000px; }
+[data-content],
+.hero__blessing { white-space: pre-line; }
+.rsvp__message { min-height: 1.5em; color: var(--sage-dark); font-size: 13px; text-align: center; }
+.rsvp__message.is-error { color: #a23d32; }
+.rsvp__form button:disabled { cursor: wait; opacity: .65; }
 .rsvp__privacy { margin-top: 20px; color: #70766f; font-size: 10px; }
 
 footer {
@@ -598,6 +606,8 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .rsvp__form { grid-template-columns: 1fr; }
   .rsvp__form label:nth-of-type(3),
   .rsvp__form label:nth-of-type(4),
+  .rsvp__form label:nth-of-type(5),
+  .rsvp__form label:nth-of-type(6),
   .rsvp__form .button { grid-column: 1; }
 }
 

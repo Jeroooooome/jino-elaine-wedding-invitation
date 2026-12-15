@@ -1,4 +1,63 @@
-const weddingDate = new Date("2027-01-29T15:00:00+08:00");
+let weddingDate = new Date(window.WEDDING_DEFAULTS.date.countdown);
+const contentDefaults = window.WEDDING_DEFAULTS;
+
+function getContentValue(content, path) {
+  return path.split(".").reduce((value, key) => value?.[key], content);
+}
+
+function applyInvitationContent(content) {
+  const updatedWeddingDate = new Date(content.date.countdown);
+  if (!Number.isFinite(updatedWeddingDate.getTime())) {
+    throw new Error("The invitation countdown date is invalid.");
+  }
+  weddingDate = updatedWeddingDate;
+  document.querySelectorAll("[data-content]").forEach((element) => {
+    const value = getContentValue(content, element.dataset.content);
+    if (typeof value === "string") element.textContent = value;
+  });
+
+  document.querySelectorAll("[data-content-list]").forEach((list) => {
+    const value = getContentValue(content, list.dataset.contentList);
+    if (typeof value !== "string") return;
+    list.replaceChildren(
+      ...value.split("\n").map((line) => {
+        const item = document.createElement("li");
+        item.textContent = line;
+        return item;
+      })
+    );
+  });
+
+  document.querySelectorAll("[data-content-line]").forEach((element) => {
+    const value = getContentValue(content, element.dataset.contentLine);
+    const line = Number(element.dataset.line);
+    if (typeof value === "string" && Number.isInteger(line)) {
+      element.textContent = value.split("\n")[line] || "";
+    }
+  });
+
+  const venueQuery = encodeURIComponent(
+    `${content.ceremony.venue}, ${content.ceremony.address.replaceAll("\n", ", ")}`
+  );
+  document.querySelectorAll(".detail-card a[target='_blank'], .directions__links a").forEach((link) => {
+    const isWaze = link.textContent.includes("Waze");
+    link.href = isWaze
+      ? `https://www.waze.com/ul?q=${venueQuery}&navigate=yes`
+      : `https://maps.google.com/?q=${venueQuery}`;
+  });
+}
+
+async function loadInvitationContent() {
+  try {
+    const response = await fetch("/api/content");
+    if (!response.ok) throw new Error(`Content request failed (${response.status}).`);
+    const content = await response.json();
+    applyInvitationContent(content);
+  } catch (error) {
+    console.error("Could not load saved invitation content; showing the published version.", error);
+    applyInvitationContent(contentDefaults);
+  }
+}
 
 function updateCountdown() {
   const remaining = Math.max(0, weddingDate.getTime() - Date.now());
@@ -16,6 +75,7 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+loadInvitationContent();
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -48,4 +108,42 @@ menuLinks.querySelectorAll("a").forEach((link) => {
     document.body.classList.remove("menu-open");
     menuToggle.setAttribute("aria-expanded", "false");
   });
+});
+
+const rsvpForm = document.querySelector(".rsvp__form");
+const rsvpMessage = document.querySelector(".rsvp__message");
+
+rsvpForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const submitButton = rsvpForm.querySelector("button[type='submit']");
+  const formData = new FormData(rsvpForm);
+  const payload = {
+    name: formData.get("name"),
+    attendance: formData.get("attendance"),
+    guestCount: Number(formData.get("guest-count")),
+    contact: formData.get("contact"),
+    guestNames: formData.get("guest-names"),
+    message: formData.get("message"),
+    company: formData.get("company")
+  };
+
+  submitButton.disabled = true;
+  rsvpMessage.textContent = "Sending your response…";
+  rsvpMessage.classList.remove("is-error");
+  try {
+    const response = await fetch("/api/rsvp", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Your RSVP could not be submitted.");
+    rsvpMessage.textContent = result.message;
+    rsvpForm.reset();
+  } catch (error) {
+    rsvpMessage.textContent = error.message || "Your RSVP could not be submitted. Please try again.";
+    rsvpMessage.classList.add("is-error");
+  } finally {
+    submitButton.disabled = false;
+  }
 });

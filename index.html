@@ -67,10 +67,10 @@
           <span>J</span><i aria-hidden="true"></i><span>E</span>
         </div>
         <p class="eyebrow">Together with their families</p>
-        <p class="hero__blessing">This day, in God’s unwavering faithfulness,<br />with the blessing of our families and friends,<br />we invite you to celebrate with us.</p>
-        <h1><span>Jino</span><em>&amp;</em><span>Elaine</span></h1>
-        <p class="hero__date">January 29, 2027</p>
-        <p class="hero__place">3 o’clock in the afternoon · Casa Amalia<br />General Vito Belarmino St., Brgy. Bucal<br />Silang, Cavite 4118</p>
+        <p class="hero__blessing" data-content="invitation.blessing">This day, in God’s unwavering faithfulness,<br />with the blessing of our families and friends,<br />we invite you to celebrate with us.</p>
+        <h1><span data-content="couple.groomName">Jino</span><em>&amp;</em><span data-content="couple.brideName">Elaine</span></h1>
+        <p class="hero__date" data-content="date.display">January 29, 2027</p>
+        <p class="hero__place"><span data-content="date.time">3 o’clock in the afternoon</span> · <span data-content="ceremony.venue">Casa Amalia</span><br /><span data-content="ceremony.address">General Vito Belarmino St., Brgy. Bucal, Silang, Cavite 4118</span></p>
         <a class="button" href="#details">View the Details</a>
       </div>
 
@@ -90,11 +90,7 @@
           <article class="invitation__copy reveal">
             <p class="invitation__initial">J</p>
             <p>
-              We request the honor of your presence for a celebration of love,
-              joy, family, and friendship.
-            </p>
-            <p>
-              Join us as we begin the first day of our lives together.
+              <span data-content="invitation.message">We request the honor of your presence for a celebration of love, joy, family, and friendship as we begin the first day of our lives together.</span>
             </p>
           </article>
           <aside class="countdown-card reveal" aria-label="Wedding countdown">
@@ -112,33 +108,31 @@
       <section class="details section" id="details">
         <div class="details__intro reveal">
           <p class="eyebrow">Save the date</p>
-          <h2><span class="script-title">Friday, January 29, 2027</span></h2>
+          <h2><span class="script-title" data-content="date.display">Friday, January 29, 2027</span></h2>
         </div>
         <div class="details__grid">
           <article class="detail-card reveal">
             <span class="detail-card__number">01</span>
             <p class="eyebrow">Ceremony</p>
-            <h3>Casa Amalia</h3>
-            <p>3:00 in the afternoon</p>
-            <p>General Vito Belarmino St., Brgy. Bucal</p>
-            <p>Silang, Cavite 4118</p>
+            <h3 data-content="ceremony.venue">Casa Amalia</h3>
+            <p data-content="date.time">3 o’clock in the afternoon</p>
+            <p data-content="ceremony.address">General Vito Belarmino St., Brgy. Bucal, Silang, Cavite 4118</p>
             <a href="https://maps.google.com/?q=Casa+Amalia%2C+General+Vito+Belarmino+St.%2C+Bucal%2C+Silang%2C+Cavite+4118" target="_blank" rel="noreferrer">View venue</a>
           </article>
           <article class="detail-card reveal">
             <span class="detail-card__number">02</span>
             <p class="eyebrow">Reception</p>
-            <h3>Dinner &amp; Celebration</h3>
-            <p>Following the ceremony</p>
-            <p>Dinner &amp; celebration</p>
+            <h3 data-content="reception.title">Dinner &amp; Celebration</h3>
+            <p data-content="reception.details">Following the ceremony</p>
+            <p data-content="orderOfDay">3:00 PM — Ceremony<br />Dinner and celebration to follow</p>
             <a href="#rsvp">Send your RSVP</a>
           </article>
           <article class="detail-card reveal">
             <span class="detail-card__number">03</span>
             <p class="eyebrow">Attire</p>
-            <h3>Semi-formal</h3>
-            <p>Semi-formal attire</p>
-            <p>Men: Barong Tagalog</p>
-            <p>Women: Dress according to motif</p>
+            <h3 data-content="attire.formality">Semi-formal attire</h3>
+            <p>Men: <span data-content="attire.men">Barong Tagalog</span></p>
+            <p>Women: <span data-content="attire.women">Dress according to motif</span></p>
             <a href="#notes">Dress guide</a>
           </article>
         </div>
@@ -153,26 +147,26 @@
           <div class="entourage__opening reveal">
             <article class="entourage-card">
               <p class="eyebrow">Officiating Minister</p>
-              <p>Ptr. Edwin Barrameda</p>
+              <p data-content="entourage.officiatingMinister">Ptr. Edwin Barrameda</p>
             </article>
             <article class="entourage-card">
               <p class="eyebrow">Opening Prayer</p>
-              <p>Ptr. Rommel Caalim</p>
+              <p data-content="entourage.openingPrayer">Ptr. Rommel Caalim</p>
             </article>
             <article class="entourage-card">
               <p class="eyebrow">Scripture Reading</p>
-              <p>Ptr. Armina Caalim</p>
+              <p data-content="entourage.scriptureReading">Ptr. Armina Caalim</p>
             </article>
           </div>
 
           <div class="entourage__parents reveal">
             <article class="entourage-card">
               <p class="eyebrow">Groom’s Parents</p>
-              <p>Mr. Jojel Abanel<br />Mrs. Nora Abanel</p>
+              <p data-content="entourage.groomParents">Mr. Jojel Abanel<br />Mrs. Nora Abanel</p>
             </article>
             <article class="entourage-card">
               <p class="eyebrow">Bride’s Parents</p>
-              <p>Mr. Manuel Manaois<br />Mrs. Ellen Manaois</p>
+              <p data-content="entourage.brideParents">Mr. Manuel Manaois<br />Mrs. Ellen Manaois</p>
             </article>
           </div>
 
@@ -181,7 +175,7 @@
             <p class="entourage__caption">To stand as primary witnesses as we exchange our vows</p>
             <div class="entourage__columns">
               <div>
-                <ul>
+                <ul data-content-list="entourage.principalSponsorsLeft">
                   <li>Bro. Joey Oyco</li>
                   <li>Bro. Allan Aytona</li>
                   <li>Bro. Rodel Camota</li>
@@ -189,7 +183,7 @@
                 </ul>
               </div>
               <div>
-                <ul>
+                <ul data-content-list="entourage.principalSponsorsRight">
                   <li>Sis. Nora Mendoza</li>
                   <li>Sis. Irma Calica</li>
                   <li>Sis. Rizza Camota</li>
@@ -202,11 +196,11 @@
           <div class="entourage__honors reveal">
             <article class="entourage-card">
               <p class="eyebrow">Best Man</p>
-              <p>Mr. Jerome Abanel</p>
+              <p data-content="entourage.bestMan">Mr. Jerome Abanel</p>
             </article>
             <article class="entourage-card">
               <p class="eyebrow">Matron of Honor</p>
-              <p>Mrs. Bea Manel Yabut</p>
+              <p data-content="entourage.matronOfHonor">Mrs. Bea Manel Yabut</p>
             </article>
           </div>
 
@@ -216,7 +210,7 @@
             <div class="entourage__columns">
               <div>
                 <p class="entourage__role">Groomsmen</p>
-                <ul>
+                <ul data-content-list="entourage.groomsmen">
                   <li>Mr. Charles Manaois</li>
                   <li>Mr. Macmac Manaois</li>
                   <li>Mr. Johnny Yabut</li>
@@ -231,7 +225,7 @@
               </div>
               <div>
                 <p class="entourage__role">Bridesmaids</p>
-                <ul>
+                <ul data-content-list="entourage.bridesmaids">
                   <li>Ms. Alfie Garcia</li>
                   <li>Ms. Kristine Balao</li>
                   <li>Ms. Rochelle Camota</li>
@@ -250,15 +244,15 @@
           <div class="entourage__special reveal">
             <article class="entourage-card">
               <p class="eyebrow">Ring Bearer</p>
-              <p>Jahdiel Yabut</p>
+              <p data-content="entourage.ringBearer">Jahdiel Yabut</p>
             </article>
             <article class="entourage-card">
               <p class="eyebrow">Bible Bearer</p>
-              <p>Yue Abanel</p>
+              <p data-content="entourage.bibleBearer">Yue Abanel</p>
             </article>
             <article class="entourage-card">
               <p class="eyebrow">Flower Boy</p>
-              <p>Magnus Vito Antonio</p>
+              <p data-content="entourage.flowerBoy">Magnus Vito Antonio</p>
             </article>
           </div>
         </div>
@@ -287,7 +281,7 @@
         </div>
         <div class="snap-share reveal">
           <h3 class="script-title">Snap &amp; Share</h3>
-          <p>Please tag your photos to help us document our best day ever!</p>
+          <p data-content="notes.snapShare">Please tag your photos to help us document our best day ever!</p>
         </div>
       </section>
 
@@ -298,27 +292,27 @@
           <div class="notes__grid">
             <article>
               <span>01</span><h3>Attire</h3>
-              <p><strong>Semi-formal attire</strong></p>
-              <p>Men: Barong Tagalog<br />Women: Dress according to motif</p>
+              <p><strong data-content="attire.formality">Semi-formal attire</strong></p>
+              <p>Men: <span data-content="attire.men">Barong Tagalog</span><br />Women: <span data-content="attire.women">Dress according to motif</span><br /><span data-content="attire.motif">Sage green</span></p>
               <div class="palette" aria-label="Wedding colors">
                 <i></i><i></i><i></i><i></i><i></i>
               </div>
             </article>
             <article>
               <span>02</span><h3>Attendees</h3>
-              <p>As much as we want everyone to celebrate with us, we can only accommodate a limited number of guests. Thank you for your understanding and cooperation.</p>
+              <p data-content="notes.attendees">As much as we want everyone to celebrate with us, we can only accommodate a limited number of guests. Thank you for your understanding and cooperation.</p>
             </article>
             <article>
               <span>03</span><h3>Gift Guide</h3>
-              <p>With all that we have, we’ve been truly blessed. Your presence and prayers are all that we request. But if you desire to give nonetheless, a monetary gift is one we suggest.</p>
+              <p data-content="notes.gifts">With all that we have, we’ve been truly blessed. Your presence and prayers are all that we request. But if you desire to give nonetheless, a monetary gift is one we suggest.</p>
             </article>
           </div>
           <div class="reminders">
             <h3 class="script-title">Kindly remember</h3>
             <div class="reminders__list">
-              <p><span>01</span> Be on time</p>
-              <p><span>02</span> Finish the event</p>
-              <p><span>03</span> Be blessed &amp; have fun</p>
+              <p><span>01</span> <span data-content-line="notes.reminders" data-line="0">Be on time</span></p>
+              <p><span>02</span> <span data-content-line="notes.reminders" data-line="1">Finish the event</span></p>
+              <p><span>03</span> <span data-content-line="notes.reminders" data-line="2">Be blessed &amp; have fun</span></p>
             </div>
           </div>
         </div>
@@ -326,10 +320,10 @@
 
       <section class="directions section" id="directions">
         <div class="directions__card reveal">
-          <p class="eyebrow">Casa Amalia · Silang, Cavite</p>
+          <p class="eyebrow"><span data-content="ceremony.venue">Casa Amalia</span> · Silang, Cavite</p>
           <h2><span class="script-title">Getting there</span></h2>
           <p>Use Google Maps or Waze to find the venue.</p>
-          <address>General Vito Belarmino St., Brgy. Bucal<br />Silang, Cavite 4118</address>
+          <address data-content="ceremony.address">General Vito Belarmino St., Brgy. Bucal, Silang, Cavite 4118</address>
           <div class="directions__links">
             <a class="button" href="https://maps.google.com/?q=Casa+Amalia%2C+General+Vito+Belarmino+St.%2C+Bucal%2C+Silang%2C+Cavite+4118" target="_blank" rel="noreferrer">Google Maps</a>
             <a class="button" href="https://www.waze.com/ul?q=Casa%20Amalia%2C%20General%20Vito%20Belarmino%20St.%2C%20Bucal%2C%20Silang%2C%20Cavite%204118&navigate=yes" target="_blank" rel="noreferrer">Waze</a>
@@ -341,18 +335,14 @@
         <div class="rsvp__card reveal">
           <p class="eyebrow">R.S.V.P.</p>
           <h2><span class="script-title">Kindly respond</span></h2>
-          <p class="rsvp__seats">We have reserved <span>____</span> seat(s) for you.</p>
-          <p>The favor of your reply is requested on or before<br /><strong>January 19, 2027</strong>.</p>
+          <p class="rsvp__seats" data-content="rsvp.seats">We have reserved ____ seat(s) for you.</p>
+          <p>The favor of your reply is requested on or before<br /><strong data-content="date.rsvpDeadline">January 19, 2027</strong>.</p>
           <form
             class="rsvp__form"
             name="wedding-rsvp"
-            method="POST"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
           >
-            <input type="hidden" name="form-name" value="wedding-rsvp" />
-            <p class="rsvp__honeypot" hidden>
-              <label>Leave this field empty <input name="bot-field" /></label>
+            <p class="rsvp__honeypot" aria-hidden="true">
+              <label>Leave this field empty <input name="company" tabindex="-1" autocomplete="off" /></label>
             </p>
             <label>
               <span>Your name</span>
@@ -367,6 +357,14 @@
               </select>
             </label>
             <label>
+              <span>Number of seats reserved for you</span>
+              <input name="guest-count" type="number" min="1" max="20" value="1" required />
+            </label>
+            <label>
+              <span>Email or phone (optional)</span>
+              <input name="contact" type="text" autocomplete="email" />
+            </label>
+            <label>
               <span>Names of guests attending with you (optional)</span>
               <textarea name="guest-names" rows="3"></textarea>
             </label>
@@ -375,6 +373,7 @@
               <textarea name="message" rows="3"></textarea>
             </label>
             <button class="button" type="submit">Send RSVP</button>
+            <p class="rsvp__message" role="status" aria-live="polite"></p>
           </form>
           <p class="rsvp__privacy">Your response will be shared with Jino &amp; Elaine.</p>
         </div>
@@ -382,10 +381,11 @@
     </main>
 
     <footer>
-      <p class="footer__names">Jino <em>&amp;</em> Elaine</p>
-      <p>January 29, 2027 · Silang, Cavite</p>
+      <p class="footer__names"><span data-content="couple.groomName">Jino</span> <em>&amp;</em> <span data-content="couple.brideName">Elaine</span></p>
+      <p><span data-content="date.display">January 29, 2027</span> · Silang, Cavite</p>
     </footer>
 
+    <script src="content-defaults.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

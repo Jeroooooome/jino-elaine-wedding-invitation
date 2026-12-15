@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Wedding Admin | Jino & Elaine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="edit.css" />
+  </head>
+  <body class="admin-page">
+    <main class="admin-shell">
+      <header class="admin-header">
+        <a class="admin-brand" href="/" aria-label="Return to invitation">
+          <span class="admin-brand__seal">J<span>&amp;</span>E</span>
+          <span><strong>Jino &amp; Elaine</strong><small>Private invitation dashboard</small></span>
+        </a>
+        <div class="admin-header__actions">
+          <a class="admin-public-link" href="/">View invitation ↗</a>
+          <button class="admin-logout" type="button" hidden>Sign out</button>
+        </div>
+      </header>
+
+      <section class="admin-login" aria-labelledby="login-title">
+        <p class="eyebrow">Private access</p>
+        <h1 id="login-title">Welcome back</h1>
+        <p>Sign in to update the invitation or view guest replies.</p>
+        <form class="admin-login__form">
+          <label for="admin-password">Administrator password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+          <button class="button" type="submit">Sign in</button>
+          <p class="admin-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="admin-dashboard" hidden>
+        <div class="admin-welcome">
+          <p class="eyebrow">Your wedding, your way</p>
+          <h1>Invitation dashboard</h1>
+          <p>Update your details or keep track of each RSVP in one place.</p>
+        </div>
+        <div class="admin-tabs" role="tablist" aria-label="Dashboard sections">
+          <button id="content-tab" class="admin-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="content-panel">Edit content</button>
+          <button id="responses-tab" class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="responses-panel">RSVP responses <span class="admin-tab__count">0</span></button>
+        </div>
+        <section id="content-panel" class="admin-panel" role="tabpanel" aria-labelledby="content-tab">
+          <div class="admin-panel__heading">
+            <div><p class="eyebrow">Make it yours</p><h2>Edit invitation content</h2></div>
+            <button class="button admin-save" type="submit" form="content-form">Save changes</button>
+          </div>
+          <form id="content-form" class="content-form"></form>
+          <p class="admin-status content-status" role="status" aria-live="polite"></p>
+        </section>
+        <section id="responses-panel" class="admin-panel" role="tabpanel" aria-labelledby="responses-tab" hidden>
+          <div class="admin-panel__heading">
+            <div><p class="eyebrow">Every guest, accounted for</p><h2>RSVP responses</h2></div>
+            <button class="button admin-export" type="button">Export CSV</button>
+          </div>
+          <div class="response-stats" aria-live="polite">
+            <article><span>Total replies</span><strong data-stat="total">0</strong></article>
+            <article><span>Joyfully accepts</span><strong data-stat="accepted">0</strong></article>
+            <article><span>Regretfully declines</span><strong data-stat="declined">0</strong></article>
+            <article><span>Guests attending</span><strong data-stat="guests">0</strong></article>
+          </div>
+          <div class="response-tools">
+            <label class="sr-only" for="response-search">Search responses</label>
+            <input id="response-search" type="search" placeholder="Search names, guests or messages" />
+            <label class="sr-only" for="response-filter">Filter by response</label>
+            <select id="response-filter">
+              <option value="all">All responses</option>
+              <option value="Joyfully accepts">Joyfully accepts</option>
+              <option value="Regretfully declines">Regretfully declines</option>
+            </select>
+          </div>
+          <p class="admin-status responses-status" role="status" aria-live="polite"></p>
+          <div class="response-list"></div>
+        </section>
+      </section>
+    </main>
+    <script src="content-defaults.js"></script>
+    <script src="edit.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "jino-elaine-wedding-invitation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check content-defaults.js && node --check script.js && node --check edit.js && node --check netlify/functions/api.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.13"
+  }
+}
