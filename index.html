@@ -10,12 +10,44 @@
       name="description"
       content="Celebrate the wedding of Jino and Elaine."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="hero" id="home">
       <div class="botanical botanical--left" aria-hidden="true"></div>
       <div class="botanical botanical--right" aria-hidden="true"></div>
+      <svg class="floral-corner floral-corner--top" viewBox="0 0 420 420" aria-hidden="true">
+        <path class="floral-stem" d="M-25 210C80 170 118 92 214-26M14 189C112 196 176 153 261 78M94 133C137 76 161 36 173-18" />
+        <path class="floral-leaf" d="M53 178C18 116 25 86 83 113C105 139 91 165 53 178ZM97 156C72 92 82 66 137 97C154 128 135 148 97 156ZM145 93C133 39 150 14 193 57C197 87 177 101 145 93ZM150 172C132 118 149 93 192 137C193 168 174 180 150 172ZM204 119C193 70 210 45 250 83C252 109 234 125 204 119Z" />
+        <path class="floral-vein" d="M53 178L40 118M97 156L99 100M145 93L159 44M150 172L159 125M204 119L218 75" />
+        <g class="floral-blossom">
+          <circle cx="75" cy="82" r="13"/><circle cx="62" cy="69" r="13"/><circle cx="75" cy="56" r="13"/><circle cx="88" cy="69" r="13"/>
+          <circle class="floral-center" cx="75" cy="69" r="7"/>
+        </g>
+        <circle class="floral-dot" cx="23" cy="109" r="3"/><circle class="floral-dot" cx="115" cy="48" r="3"/>
+        <circle class="floral-dot" cx="235" cy="31" r="2.5"/><circle class="floral-dot" cx="275" cy="87" r="2"/>
+      </svg>
+      <svg class="floral-corner floral-corner--bottom" viewBox="0 0 460 430" aria-hidden="true">
+        <path class="floral-stem" d="M480 447C379 355 326 307 236 215C171 148 105 93 17 42M352 333C367 257 409 204 477 175M285 267C258 188 269 119 322 53M202 184C190 116 209 58 256 6" />
+        <path class="floral-leaf" d="M380 356C324 343 309 316 365 296C394 306 399 332 380 356ZM331 308C280 287 272 258 334 254C358 271 353 294 331 308ZM280 250C235 220 234 193 294 199C315 218 307 240 280 250ZM224 194C181 161 183 134 242 145C262 167 250 187 224 194ZM171 146C131 110 139 84 196 102C213 126 197 143 171 146ZM315 226C316 176 336 156 369 202C365 229 342 239 315 226ZM277 161C271 110 291 91 326 138C323 165 301 173 277 161Z" />
+        <path class="floral-vein" d="M380 356L345 313M331 308L307 269M280 250L265 208M224 194L213 155M171 146L159 105M315 226L342 190M277 161L297 124" />
+        <g class="floral-blossom">
+          <circle cx="125" cy="89" r="17"/><circle cx="108" cy="72" r="17"/><circle cx="125" cy="55" r="17"/><circle cx="142" cy="72" r="17"/><circle cx="125" cy="89" r="17"/>
+          <circle class="floral-center" cx="125" cy="72" r="8"/>
+        </g>
+        <g class="floral-blossom floral-blossom--small">
+          <circle cx="212" cy="60" r="12"/><circle cx="200" cy="48" r="12"/><circle cx="212" cy="36" r="12"/><circle cx="224" cy="48" r="12"/>
+          <circle class="floral-center" cx="212" cy="48" r="6"/>
+        </g>
+        <circle class="floral-dot" cx="75" cy="47" r="3"/><circle class="floral-dot" cx="180" cy="28" r="3"/>
+        <circle class="floral-dot" cx="416" cy="115" r="2.5"/><circle class="floral-dot" cx="354" cy="88" r="2"/>
+      </svg>
       <nav class="nav" aria-label="Main navigation">
         <a class="nav__monogram" href="#home" aria-label="Jino and Elaine home">J & E</a>
         <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false">
@@ -49,7 +81,7 @@
       <section class="invitation section" id="story">
         <div class="section__heading reveal">
           <p class="eyebrow">The wedding celebration</p>
-          <h2>We’re getting married</h2>
+          <h2><span class="script-title">We’re getting married</span></h2>
         </div>
         <div class="invitation__grid">
           <article class="invitation__copy reveal">
@@ -78,7 +110,7 @@
       <section class="details section" id="details">
         <div class="details__intro reveal">
           <p class="eyebrow">Save the date</p>
-          <h2>Friday, January 29, 2027</h2>
+          <h2><span class="script-title">Friday, January 29, 2027</span></h2>
         </div>
         <div class="details__grid">
           <article class="detail-card reveal">
@@ -87,7 +119,7 @@
             <h3>Casa Amalia</h3>
             <p>3:00 in the afternoon</p>
             <p>Silang, Cavite</p>
-            <a href="https://maps.google.com/" target="_blank" rel="noreferrer">View venue</a>
+            <a href="https://maps.google.com/?q=Casa+Amalia+Silang+Cavite" target="_blank" rel="noreferrer">View venue</a>
           </article>
           <article class="detail-card reveal">
             <span class="detail-card__number">02</span>
@@ -111,7 +143,7 @@
       <section class="gallery section" id="gallery">
         <div class="section__heading reveal">
           <p class="eyebrow">A glimpse of us</p>
-          <h2>Our favorite moments</h2>
+          <h2><span class="script-title">Our favorite moments</span></h2>
         </div>
         <div class="gallery__grid">
           <figure class="gallery__item gallery__item--tall reveal">
@@ -134,9 +166,15 @@
       <section class="notes section" id="notes">
         <div class="notes__frame reveal">
           <p class="eyebrow">A few gentle notes</p>
-          <h2>With love &amp; gratitude</h2>
+          <h2><span class="script-title">With love &amp; gratitude</span></h2>
           <div class="notes__grid">
-            <article><span>01</span><h3>Attire</h3><p>Semi-formal in soft sage, ivory, beige or earth tones.</p></article>
+            <article>
+              <span>01</span><h3>Attire</h3>
+              <p>Semi-formal in soft sage, ivory, beige or earth tones.</p>
+              <div class="palette" aria-label="Wedding colors">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </article>
             <article><span>02</span><h3>Guests</h3><p>Please reserve the invitation for the names listed.</p></article>
             <article><span>03</span><h3>Gifts</h3><p>Your presence is the greatest gift. Your prayers mean everything.</p></article>
           </div>
@@ -146,7 +184,7 @@
       <section class="rsvp section" id="rsvp">
         <div class="rsvp__card reveal">
           <p class="eyebrow">Kindly respond</p>
-          <h2>Will you join us?</h2>
+          <h2><span class="script-title">Will you join us?</span></h2>
           <p>We hope you can celebrate with us.</p>
           <form id="rsvp-form">
             <label>
