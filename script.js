@@ -165,17 +165,17 @@ const musicLabel = musicToggle?.querySelector(".music-toggle__label");
 const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
 const musicChords = [
   [130.81, 196, 261.63, 329.63],
-  [110, 164.81, 220, 261.63],
-  [87.31, 130.81, 174.61, 220],
-  [98, 146.83, 196, 246.94]
+  [110, 164.81, 196, 261.63],
+  [87.31, 174.61, 220, 261.63],
+  [98, 146.83, 196, 293.66]
 ];
 const musicMelody = [
-  [523.25, 587.33, 659.25, 587.33],
-  [523.25, 440, 392, 440],
-  [440, 523.25, 698.46, 523.25],
-  [493.88, 587.33, 783.99, 587.33]
+  [392, 523.25, 659.25, 587.33],
+  [440, 523.25, 659.25, 523.25],
+  [440, 523.25, 587.33, 698.46],
+  [392, 493.88, 587.33, 493.88]
 ];
-const musicStepDuration = 60 / 72 / 2;
+const musicStepDuration = 60 / 68 / 2;
 let musicContext = null;
 let musicMaster = null;
 let musicTimer = null;
@@ -188,13 +188,17 @@ function updateMusicToggle(isPlaying) {
   musicLabel.textContent = isPlaying ? "Music on" : "Music off";
 }
 
-function scheduleMusicTone(frequency, startTime, duration, volume) {
+function scheduleMusicTone(frequency, startTime, duration, volume, style) {
   const oscillator = musicContext.createOscillator();
   const envelope = musicContext.createGain();
-  oscillator.type = "sine";
+  oscillator.type = style === "melody" ? "triangle" : "sine";
   oscillator.frequency.value = frequency;
   envelope.gain.setValueAtTime(0.0001, startTime);
-  envelope.gain.exponentialRampToValueAtTime(volume, startTime + 0.25);
+  const attack = style === "melody" ? 0.04 : 0.3;
+  envelope.gain.exponentialRampToValueAtTime(volume, startTime + attack);
+  if (style === "melody") {
+    envelope.gain.exponentialRampToValueAtTime(volume * 0.32, startTime + 0.24);
+  }
   envelope.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
   oscillator.connect(envelope);
   envelope.connect(musicMaster);
@@ -208,11 +212,11 @@ function scheduleMusicStep(startTime) {
   const stepInChord = step % 8;
   if (stepInChord === 0) {
     musicChords[chordIndex].forEach((frequency) => {
-      scheduleMusicTone(frequency, startTime, musicStepDuration * 7.5, 0.035);
+      scheduleMusicTone(frequency, startTime, musicStepDuration * 7.5, 0.035, "pad");
     });
   }
   if (stepInChord % 2 === 0) {
-    scheduleMusicTone(musicMelody[chordIndex][stepInChord / 2], startTime, 0.8, 0.08);
+    scheduleMusicTone(musicMelody[chordIndex][stepInChord / 2], startTime, 0.9, 0.075, "melody");
   }
   musicStep = (musicStep + 1) % 32;
 }
