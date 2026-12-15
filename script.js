@@ -16,6 +16,16 @@ function applyInvitationContent(content) {
     if (typeof value === "string") element.textContent = value;
   });
 
+  document.querySelectorAll("[data-content-initial]").forEach((element) => {
+    const value = getContentValue(content, element.dataset.contentInitial);
+    if (typeof value === "string") element.textContent = (Array.from(value.trim())[0] || "").toLocaleUpperCase();
+  });
+
+  const monogram = document.querySelector(".invitation__initial");
+  if (monogram) {
+    monogram.setAttribute("aria-label", `${content.couple.groomName} and ${content.couple.brideName}`);
+  }
+
   document.querySelectorAll("[data-content-list]").forEach((list) => {
     const value = getContentValue(content, list.dataset.contentList);
     if (typeof value !== "string") return;
