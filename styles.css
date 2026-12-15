@@ -371,6 +371,36 @@ a { color: inherit; }
 .detail-card p:not(.eyebrow) { margin: 8px 0; color: #64645b; font-family: "Cormorant Garamond", serif; font-size: 18px; }
 .detail-card a { display: inline-block; margin-top: 24px; color: var(--sage-dark); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; text-underline-offset: 6px; }
 
+.entourage { background: #f2f0e8; }
+.entourage__content { max-width: 1000px; margin: auto; }
+.entourage__opening, .entourage__parents, .entourage__honors, .entourage__special {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.entourage__opening, .entourage__special { grid-template-columns: repeat(3, 1fr); }
+.entourage__parents, .entourage__honors { grid-template-columns: repeat(2, 1fr); }
+.entourage-card {
+  padding: 26px 22px;
+  border: 1px solid var(--line);
+  background: rgba(255,253,249,.56);
+  text-align: center;
+}
+.entourage-card .eyebrow { margin-bottom: 10px; font-size: 8px; letter-spacing: 3px; }
+.entourage-card > p:not(.eyebrow) {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  line-height: 1.55;
+}
+.entourage-card--featured { margin: 0 0 18px; padding: clamp(30px, 5vw, 52px); }
+.entourage-card--featured h3 { margin: 0; font-size: clamp(34px, 4vw, 48px); font-weight: 400; }
+.entourage__caption { margin: 10px 0 28px; font-family: "Cormorant Garamond", serif; font-size: 18px; font-style: italic; }
+.entourage__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.entourage__role { margin: 0 0 10px; color: var(--sage-dark); font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+.entourage__columns ul { margin: 0; padding: 0; list-style: none; }
+.entourage__columns li { padding: 5px 0; font-family: "Cormorant Garamond", serif; font-size: 18px; }
+
 .gallery { background: var(--paper); }
 .gallery__grid {
   max-width: 1180px;
@@ -400,6 +430,9 @@ a { color: inherit; }
   border: 1px solid rgba(76,91,78,.08);
 }
 .photo-placeholder--small, .photo-placeholder--wide { font-size: 20px; }
+.snap-share { max-width: 650px; margin: 52px auto 0; text-align: center; }
+.snap-share h3 { margin: 0 0 12px; font-size: 42px; font-weight: 400; }
+.snap-share p { margin: 0; color: #687068; font-family: "Cormorant Garamond", serif; font-size: 20px; }
 
 .notes { background: #efeee6; }
 .notes__frame { max-width: 1100px; margin: auto; border: 1px solid var(--line); padding: clamp(48px, 7vw, 86px); text-align: center; }
@@ -409,6 +442,7 @@ a { color: inherit; }
 .notes__grid article span { color: var(--gold); font-family: "Cormorant Garamond", serif; font-style: italic; }
 .notes__grid h3 { margin: 12px 0; font-family: "Cormorant Garamond", serif; font-size: 27px; }
 .notes__grid p { color: #687068; line-height: 1.8; font-size: 12px; }
+.notes__grid strong { color: var(--ink); letter-spacing: 1px; }
 .palette { display: flex; justify-content: center; gap: 8px; margin: 18px 0 4px; }
 .palette i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(101,115,95,.18); }
 .palette i:nth-child(1) { background: #e8ebdd; }
@@ -416,26 +450,34 @@ a { color: inherit; }
 .palette i:nth-child(3) { background: #98a78b; }
 .palette i:nth-child(4) { background: #77876c; }
 .palette i:nth-child(5) { background: #4c5b4e; }
+.reminders { margin-top: 54px; padding-top: 40px; border-top: 1px solid var(--line); }
+.reminders h3 { margin: 0 0 26px; font-size: 42px; font-weight: 400; }
+.reminders__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.reminders__list p { margin: 0; color: #64645b; font-family: "Cormorant Garamond", serif; font-size: 18px; }
+.reminders__list span { display: block; margin-bottom: 8px; color: var(--gold); font-style: italic; }
 
+.directions { background: var(--paper); }
+.directions__card {
+  max-width: 800px;
+  margin: auto;
+  padding: clamp(36px, 6vw, 70px);
+  border: 1px solid var(--line);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(222,226,210,.48), transparent 38%),
+    #fbf9f2;
+}
+.directions__card h2 { margin: 0; font-size: clamp(46px, 6vw, 76px); }
+.directions__card > p:not(.eyebrow) { color: #687068; font-family: "Cormorant Garamond", serif; font-size: 20px; }
+.directions__card address { margin: 22px 0; font-family: "Cormorant Garamond", serif; font-size: 20px; font-style: normal; line-height: 1.6; }
+.directions__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .rsvp { background: var(--paper); }
 .rsvp__card { max-width: 760px; margin: auto; text-align: center; }
 .rsvp__card > p:not(.eyebrow):not(.rsvp__message) { color: #70766f; font-family: "Cormorant Garamond", serif; font-size: 20px; }
-.rsvp form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 620px; margin: 42px auto 0; text-align: left; }
-.rsvp label span { display: block; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 2px; font-size: 9px; }
-.rsvp input, .rsvp select {
-  width: 100%;
-  height: 52px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  font: 14px "Montserrat", sans-serif;
-  outline: none;
-}
-.rsvp input:focus, .rsvp select:focus { border-color: var(--sage-dark); }
-.rsvp form .button { grid-column: 1 / 3; justify-self: center; margin-top: 18px; }
-.rsvp__message { min-height: 24px; margin-top: 18px; color: var(--sage-dark); font-size: 12px; }
+.rsvp__card .rsvp__seats { margin: 32px 0 20px; color: var(--ink); font-family: "Cormorant Garamond", serif; font-size: 26px; }
+.rsvp__seats span { display: inline-block; min-width: 58px; border-bottom: 1px solid var(--gold); }
+.rsvp__card strong { color: var(--sage-dark); }
+.rsvp__card .button { margin-top: 14px; }
 
 footer {
   position: relative;
@@ -499,6 +541,10 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .hero h1 span:first-child, .hero h1 span:last-child { transform: none; }
   .hero__scroll { bottom: 20px; }
   .botanical { width: 260px; }
+  .entourage__opening, .entourage__special { grid-template-columns: 1fr; }
+  .entourage__parents, .entourage__honors { grid-template-columns: 1fr; }
+  .entourage__columns { gap: 12px; }
+  .entourage__columns li { font-size: 16px; }
   .invitation__grid { grid-template-columns: 1fr; }
   .invitation__copy { max-width: 520px; }
   .countdown-card { min-height: 220px; padding: 38px 16px; }
@@ -511,8 +557,7 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .notes__grid { grid-template-columns: 1fr; }
   .notes__grid article { border-right: 0; border-bottom: 1px solid var(--line); }
   .notes__grid article:last-child { border-bottom: 0; }
-  .rsvp form { grid-template-columns: 1fr; }
-  .rsvp form .button { grid-column: 1; }
+  .reminders__list { grid-template-columns: 1fr; gap: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

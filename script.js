@@ -49,16 +49,3 @@ menuLinks.querySelectorAll("a").forEach((link) => {
     menuToggle.setAttribute("aria-expanded", "false");
   });
 });
-
-document.getElementById("rsvp-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const name = form.get("name");
-  const attendance = form.get("attendance");
-  const message = document.getElementById("rsvp-message");
-  message.textContent =
-    attendance === "yes"
-      ? `Thank you, ${name}. We’re delighted you’ll join us!`
-      : `Thank you for responding, ${name}.`;
-  event.currentTarget.reset();
-});
