@@ -101,9 +101,11 @@ a { color: inherit; }
 .nav__toggle { display: none; }
 
 .hero__content {
+  justify-self: center;
+  align-self: center;
   text-align: center;
   width: min(820px, calc(100% - 48px));
-  margin-top: 58px;
+  margin: 0 auto;
   z-index: 2;
 }
 .hero__monogram {
@@ -379,7 +381,6 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
 @media (max-width: 760px) {
   .hero::before { inset: 12px; }
   .hero::after { width: 220px; height: 220px; right: -100px; bottom: -70px; }
-  .hero__content { margin-top: 70px; }
   .hero__monogram { width: 62px; height: 62px; font-size: 30px; }
   .hero__monogram span { right: 10px; bottom: 8px; font-size: 22px; }
   .hero__blessing { margin-bottom: 20px; }
