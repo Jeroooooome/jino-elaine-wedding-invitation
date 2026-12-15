@@ -147,3 +147,35 @@ rsvpForm.addEventListener("submit", async (event) => {
     submitButton.disabled = false;
   }
 });
+
+const invitationGate = document.querySelector("#invitation-gate");
+const envelopeButton = document.querySelector(".invitation-envelope");
+
+if (invitationGate && envelopeButton) {
+  const contentRegions = document.querySelectorAll("body > header, body > main, body > footer");
+  contentRegions.forEach((region) => {
+    region.inert = true;
+  });
+  envelopeButton.focus({ preventScroll: true });
+
+  envelopeButton.addEventListener("click", () => {
+    envelopeButton.disabled = true;
+    envelopeButton.setAttribute("aria-expanded", "true");
+    envelopeButton.classList.add("is-opening");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const openingDelay = reducedMotion ? 30 : 850;
+    const fadeDuration = reducedMotion ? 30 : 820;
+
+    window.setTimeout(() => {
+      invitationGate.classList.add("is-open");
+      window.setTimeout(() => {
+        invitationGate.remove();
+        document.body.classList.remove("invitation-locked");
+        contentRegions.forEach((region) => {
+          region.inert = false;
+        });
+        document.querySelector(".hero").focus({ preventScroll: true });
+      }, fadeDuration);
+    }, openingDelay);
+  }, { once: true });
+}

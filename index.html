@@ -18,8 +18,34 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <header class="hero" id="home">
+  <body class="invitation-locked">
+    <div class="invitation-gate" id="invitation-gate" role="dialog" aria-modal="true" aria-labelledby="invitation-gate-names">
+      <div class="invitation-gate__frame">
+        <p class="eyebrow">Together with their families</p>
+        <p class="invitation-gate__welcome">You are warmly invited to celebrate</p>
+        <h1 class="invitation-gate__names" id="invitation-gate-names">
+          <span data-content="couple.groomName">Jino</span>
+          <em>&amp;</em>
+          <span data-content="couple.brideName">Elaine</span>
+        </h1>
+        <p class="invitation-gate__date" data-content="date.display">Friday, January 29, 2027</p>
+        <div class="invitation-gate__divider" aria-hidden="true"><span></span></div>
+        <button class="invitation-envelope" type="button" aria-label="Open Jino and Elaine’s wedding invitation" aria-expanded="false" aria-controls="home">
+          <span class="invitation-envelope__back" aria-hidden="true"></span>
+          <span class="invitation-envelope__letter" aria-hidden="true">
+            <span class="invitation-envelope__letter-mark">J <i>&amp;</i> E</span>
+            <span>With love, we invite you</span>
+          </span>
+          <span class="invitation-envelope__fold invitation-envelope__fold--left" aria-hidden="true"></span>
+          <span class="invitation-envelope__fold invitation-envelope__fold--right" aria-hidden="true"></span>
+          <span class="invitation-envelope__fold invitation-envelope__fold--bottom" aria-hidden="true"></span>
+          <span class="invitation-envelope__flap" aria-hidden="true"></span>
+          <span class="invitation-envelope__seal" aria-hidden="true">J<span>&amp;</span>E</span>
+        </button>
+        <p class="invitation-gate__hint">Tap the wax seal to open your invitation</p>
+      </div>
+    </div>
+    <header class="hero" id="home" tabindex="-1">
       <div class="botanical botanical--left" aria-hidden="true"></div>
       <div class="botanical botanical--right" aria-hidden="true"></div>
       <svg class="floral-corner floral-corner--top" viewBox="0 0 420 420" aria-hidden="true">
@@ -387,5 +413,6 @@
 
     <script src="content-defaults.js"></script>
     <script src="script.js"></script>
+    <noscript><style>.invitation-gate { display: none !important; } body { overflow: auto !important; }</style></noscript>
   </body>
 </html>
