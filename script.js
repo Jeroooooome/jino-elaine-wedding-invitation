@@ -160,6 +160,114 @@ rsvpForm.addEventListener("submit", async (event) => {
 
 const invitationGate = document.querySelector("#invitation-gate");
 const envelopeButton = document.querySelector(".invitation-envelope");
+const musicToggle = document.querySelector(".music-toggle");
+const musicLabel = musicToggle?.querySelector(".music-toggle__label");
+const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+const musicChords = [
+  [130.81, 196, 261.63, 329.63],
+  [110, 164.81, 220, 261.63],
+  [87.31, 130.81, 174.61, 220],
+  [98, 146.83, 196, 246.94]
+];
+const musicMelody = [
+  [523.25, 587.33, 659.25, 587.33],
+  [523.25, 440, 392, 440],
+  [440, 523.25, 698.46, 523.25],
+  [493.88, 587.33, 783.99, 587.33]
+];
+const musicStepDuration = 60 / 72 / 2;
+let musicContext = null;
+let musicMaster = null;
+let musicTimer = null;
+let musicStep = 0;
+let nextMusicTime = 0;
+
+function updateMusicToggle(isPlaying) {
+  musicToggle.setAttribute("aria-pressed", String(isPlaying));
+  musicToggle.setAttribute("aria-label", `${isPlaying ? "Pause" : "Turn on"} background music`);
+  musicLabel.textContent = isPlaying ? "Music on" : "Music off";
+}
+
+function scheduleMusicTone(frequency, startTime, duration, volume) {
+  const oscillator = musicContext.createOscillator();
+  const envelope = musicContext.createGain();
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+  envelope.gain.setValueAtTime(0.0001, startTime);
+  envelope.gain.exponentialRampToValueAtTime(volume, startTime + 0.25);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  oscillator.connect(envelope);
+  envelope.connect(musicMaster);
+  oscillator.start(startTime);
+  oscillator.stop(startTime + duration + 0.05);
+}
+
+function scheduleMusicStep(startTime) {
+  const step = musicStep % 32;
+  const chordIndex = Math.floor(step / 8);
+  const stepInChord = step % 8;
+  if (stepInChord === 0) {
+    musicChords[chordIndex].forEach((frequency) => {
+      scheduleMusicTone(frequency, startTime, musicStepDuration * 7.5, 0.035);
+    });
+  }
+  if (stepInChord % 2 === 0) {
+    scheduleMusicTone(musicMelody[chordIndex][stepInChord / 2], startTime, 0.8, 0.08);
+  }
+  musicStep = (musicStep + 1) % 32;
+}
+
+async function startWeddingMusic() {
+  if (!AudioContextConstructor) {
+    musicLabel.textContent = "Music unavailable";
+    musicToggle.setAttribute("aria-label", "Background music unavailable");
+    musicToggle.disabled = true;
+    return;
+  }
+
+  try {
+    if (!musicContext) {
+      musicContext = new AudioContextConstructor();
+      musicMaster = musicContext.createGain();
+      musicMaster.gain.value = 0.0001;
+      musicMaster.connect(musicContext.destination);
+    }
+    await musicContext.resume();
+    const now = musicContext.currentTime;
+    musicMaster.gain.cancelScheduledValues(now);
+    musicMaster.gain.setTargetAtTime(0.32, now, 0.35);
+    nextMusicTime = now + 0.05;
+    musicTimer = window.setInterval(() => {
+      const currentTime = musicContext.currentTime;
+      if (nextMusicTime < currentTime - 1) nextMusicTime = currentTime + 0.05;
+      while (nextMusicTime < currentTime + 0.14) {
+        scheduleMusicStep(nextMusicTime);
+        nextMusicTime += musicStepDuration;
+      }
+    }, 25);
+    updateMusicToggle(true);
+  } catch (error) {
+    console.error("Could not start the wedding music.", error);
+    musicLabel.textContent = "Music unavailable";
+    musicToggle.setAttribute("aria-label", "Background music unavailable");
+    musicToggle.disabled = true;
+  }
+}
+
+if (musicToggle && musicLabel) {
+  musicToggle.addEventListener("click", () => {
+    if (musicTimer !== null) {
+      window.clearInterval(musicTimer);
+      musicTimer = null;
+      const now = musicContext.currentTime;
+      musicMaster.gain.cancelScheduledValues(now);
+      musicMaster.gain.setTargetAtTime(0.0001, now, 0.16);
+      updateMusicToggle(false);
+    } else {
+      void startWeddingMusic();
+    }
+  });
+}
 
 if (invitationGate && envelopeButton) {
   const contentRegions = document.querySelectorAll("body > header, body > main, body > footer");
@@ -169,6 +277,7 @@ if (invitationGate && envelopeButton) {
   envelopeButton.focus({ preventScroll: true });
 
   envelopeButton.addEventListener("click", () => {
+    void startWeddingMusic();
     envelopeButton.disabled = true;
     envelopeButton.setAttribute("aria-expanded", "true");
     envelopeButton.classList.add("is-opening");
