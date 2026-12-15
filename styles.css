@@ -20,7 +20,7 @@ body {
 }
 body.menu-open { overflow: hidden; }
 body.invitation-locked { overflow: hidden; }
-body.invitation-locked .music-toggle { visibility: hidden; pointer-events: none; }
+body.invitation-locked .music-player { visibility: hidden; pointer-events: none; }
 a { color: inherit; }
 .botanical-library { position: absolute; width: 0; height: 0; overflow: hidden; }
 .sprig-stem { fill: none; stroke: #84917a; stroke-width: 2; stroke-linecap: round; }
@@ -740,11 +740,33 @@ a { color: inherit; }
   letter-spacing: 1px;
 }
 .gallery__item:hover .gallery__photo img { transform: scale(1.035); }
-.music-toggle {
+.music-player {
   position: fixed;
   z-index: 20;
   right: 24px;
   bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+.music-player__embed {
+  width: min(320px, calc(100vw - 32px));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(189,155,91,.58);
+  border-radius: 12px;
+  background: #171717;
+  box-shadow: 0 8px 26px rgba(67,75,61,.2);
+}
+.music-player__embed[hidden] { display: none; }
+.music-player__embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.music-toggle {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -764,8 +786,7 @@ a { color: inherit; }
 .music-toggle:hover { transform: translateY(-2px); background: #fffdf8; box-shadow: 0 12px 30px rgba(67,75,61,.18); }
 .music-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .music-toggle__icon { color: var(--gold); font: 22px "Cormorant Garamond", serif; line-height: 1; }
-.music-toggle[aria-pressed="true"] .music-toggle__icon { animation: music-note 1.6s ease-in-out infinite; }
-@keyframes music-note { 50% { transform: translateY(-2px); } }
+.music-toggle[aria-pressed="true"] { background: #eef0e7; }
 .snap-share { max-width: 650px; margin: 52px auto 0; text-align: center; }
 .snap-share h3 { margin: 0 0 12px; font-size: 42px; font-weight: 400; }
 .snap-share p { margin: 0; color: #687068; font-family: "Cormorant Garamond", serif; font-size: 20px; }
@@ -990,7 +1011,9 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .gallery__item { margin-bottom: 12px; padding: 5px; }
   .gallery__caption { gap: 6px; padding: 26px 8px 8px; font-size: 16px; }
   .gallery__caption small { font-size: 8px; }
-  .music-toggle { right: 14px; bottom: 14px; min-height: 42px; padding: 0 13px; }
+  .music-player { right: 14px; bottom: 14px; gap: 7px; }
+  .music-player__embed { width: min(280px, calc(100vw - 28px)); }
+  .music-toggle { min-height: 42px; padding: 0 13px; }
   .notes__grid { grid-template-columns: 1fr; }
   .notes__frame { padding: 38px 20px; }
   .notes__grid article { border: 1px solid rgba(101,115,95,.2); }
@@ -1013,5 +1036,4 @@ footer p { margin: 8px 0; font-size: 9px; letter-spacing: 3px; text-transform: u
   .invitation-envelope__flap,
   .invitation-envelope__letter,
   .invitation-envelope__seal { animation-duration: .01ms; transition-duration: .01ms; }
-  .music-toggle[aria-pressed="true"] .music-toggle__icon { animation: none; }
 }
